@@ -351,10 +351,9 @@ mtcars %>% select_loc(cyl_pos)
 
 ### Arithmetic operators
 
-Within data-expressions (see Evaluation section), `+`, `*` and `/` are
-overridden to cause an error. This is to prevent confusion stemming
-from normal data masking usage where variables can be transformed on
-the fly:
+`*` and `^` raise an error in data-expressions (see Evaluation).
+Use a data-masking function such as `dplyr::mutate()` to transform
+columns with these operators.
 
 ```{r}
 #| error: true
